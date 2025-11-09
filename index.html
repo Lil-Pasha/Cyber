@@ -1,0 +1,1045 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>План обучения: Кибербезопасность и Реверс-инжиниринг</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+        }
+        
+        h1 {
+            color: #2c3e50;
+            border-bottom: 4px solid #3498db;
+            padding-bottom: 15px;
+            margin-bottom: 30px;
+            font-size: 2em;
+        }
+        
+        h2 {
+            color: #2980b9;
+            margin-top: 40px;
+            margin-bottom: 20px;
+            border-left: 5px solid #3498db;
+            padding-left: 15px;
+            font-size: 1.5em;
+        }
+        
+        h3 {
+            color: #34495e;
+            margin-top: 20px;
+            margin-bottom: 10px;
+            font-size: 1.2em;
+        }
+        
+        .progress-bar {
+            width: 100%;
+            height: 30px;
+            background: #ecf0f1;
+            border-radius: 15px;
+            overflow: hidden;
+            margin: 20px 0;
+            box-shadow: inset 0 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #27ae60, #2ecc71);
+            transition: width 0.5s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 0.9em;
+        }
+        
+        .stats {
+            display: flex;
+            gap: 20px;
+            margin: 20px 0;
+            flex-wrap: wrap;
+        }
+        
+        .stat-card {
+            flex: 1;
+            min-width: 150px;
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+            border: 2px solid #e9ecef;
+        }
+        
+        .stat-number {
+            font-size: 2em;
+            font-weight: bold;
+            color: #3498db;
+        }
+        
+        .stat-label {
+            color: #7f8c8d;
+            font-size: 0.9em;
+            margin-top: 5px;
+        }
+        
+        .phase {
+            background: #f8f9fa;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 10px;
+            border-left: 5px solid #3498db;
+            transition: all 0.3s ease;
+        }
+        
+        .phase.completed {
+            border-left-color: #27ae60;
+            background: #d4edda;
+        }
+        
+        .phase-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 15px;
+            cursor: pointer;
+            user-select: none;
+        }
+        
+        .phase-checkbox {
+            width: 30px;
+            height: 30px;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+        
+        .phase-title {
+            flex: 1;
+            font-size: 1.1em;
+            font-weight: 600;
+            color: #2c3e50;
+        }
+        
+        .timeline {
+            color: #7f8c8d;
+            font-style: italic;
+            font-size: 0.9em;
+            margin-bottom: 10px;
+        }
+        
+        .phase-content {
+            margin-left: 45px;
+        }
+        
+        ul {
+            margin: 10px 0;
+            padding-left: 25px;
+        }
+        
+        li {
+            margin: 8px 0;
+            color: #34495e;
+        }
+        
+        .task-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            margin: 10px 0;
+            padding: 8px;
+            border-radius: 5px;
+            transition: background 0.2s;
+        }
+        
+        .task-item:hover {
+            background: rgba(52, 152, 219, 0.1);
+        }
+        
+        .task-checkbox {
+            margin-top: 3px;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+        
+        .task-text {
+            flex: 1;
+            color: #2c3e50;
+        }
+        
+        .task-text.completed {
+            text-decoration: line-through;
+            color: #95a5a6;
+        }
+        
+        .btn-reset {
+            background: #e74c3c;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1em;
+            margin-top: 20px;
+            transition: background 0.3s;
+        }
+        
+        .btn-reset:hover {
+            background: #c0392b;
+        }
+        
+        .tip, .important, .book, .resource-section {
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 10px;
+            border-left: 4px solid;
+        }
+        
+        .tip {
+            background: #d1ecf1;
+            border-left-color: #17a2b8;
+        }
+        
+        .important {
+            background: #f8d7da;
+            border-left-color: #dc3545;
+        }
+        
+        .book {
+            background: #fff3cd;
+            border-left-color: #ffc107;
+        }
+        
+        .resource-section {
+            background: #e8f5e9;
+            border-left-color: #28a745;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        
+        th, td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+        
+        th {
+            background-color: #3498db;
+            color: white;
+            font-weight: 600;
+        }
+        
+        tr:hover {
+            background-color: #f5f5f5;
+        }
+        
+        @media print {
+            body {
+                background: white;
+            }
+            .btn-reset {
+                display: none;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                padding: 20px;
+            }
+            
+            h1 {
+                font-size: 1.5em;
+            }
+            
+            .stats {
+                flex-direction: column;
+            }
+            
+            .phase-content {
+                margin-left: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🛡️ План обучения: Кибербезопасность и Реверс-инжиниринг</h1>
+        
+        <div class="tip">
+            <strong>📍 Текущий статус:</strong> Python - Этап 3 (функции, модули, import)<br>
+            <strong>🎯 Цель:</strong> Стать специалистом по кибербезопасности и реверс-инжинирингу<br>
+            <strong>📱 Интересы:</strong> Android-безопасность, прошивки, Magisk/KernelSU, широкий профиль в кибербезе
+        </div>
+
+        <div class="stats">
+            <div class="stat-card">
+                <div class="stat-number" id="completedCount">0</div>
+                <div class="stat-label">Завершено этапов</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="totalCount">0</div>
+                <div class="stat-label">Всего этапов</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="progressPercent">0%</div>
+                <div class="stat-label">Прогресс</div>
+            </div>
+        </div>
+
+        <div class="progress-bar">
+            <div class="progress-fill" id="progressBar" style="width: 0%;">0%</div>
+        </div>
+
+        <button class="btn-reset" onclick="resetProgress()">🔄 Сбросить прогресс</button>
+
+        <h2>📊 Общий Timeline (при занятиях 2-3 часа в день)</h2>
+        <table>
+            <tr>
+                <th>Период</th>
+                <th>Направление</th>
+                <th>Результат</th>
+            </tr>
+            <tr>
+                <td>Месяцы 1-3</td>
+                <td>Python (базовый + средний уровень)</td>
+                <td>Автоматизация, скрипты для кибербеза</td>
+            </tr>
+            <tr>
+                <td>Месяцы 2-4</td>
+                <td>C (основы + системное программирование)</td>
+                <td>Понимание низкого уровня, чтение ассемблера</td>
+            </tr>
+            <tr>
+                <td>Месяцы 3-6</td>
+                <td>Кибербезопасность (веб, системы, сети)</td>
+                <td>Базовые навыки пентестинга</td>
+            </tr>
+            <tr>
+                <td>Месяцы 4-7</td>
+                <td>Реверс-инжиниринг + эксплуатация</td>
+                <td>Анализ бинарников, поиск уязвимостей</td>
+            </tr>
+            <tr>
+                <td>Месяцы 5-8</td>
+                <td>Android-безопасность + малварь-анализ</td>
+                <td>Анализ APK, прошивок, мобильная безопасность</td>
+            </tr>
+            <tr>
+                <td>Постоянно</td>
+                <td>CTF, практика, чтение</td>
+                <td>Реальный опыт и экспертиза</td>
+            </tr>
+        </table>
+
+        <h2>🐍 БЛОК 1: Python (полный курс)</h2>
+        
+        <div class="phase" data-phase="python-1">
+            <div class="phase-header">
+                <input type="checkbox" class="phase-checkbox" onchange="togglePhase(this)">
+                <div class="phase-title">Этап 1 — Базовые кирпичи языка</div>
+            </div>
+            <div class="phase-content">
+                <p class="timeline">⏱️ 1-2 недели</p>
+                <strong>Темы:</strong>
+                <ul>
+                    <li>Что такое Python, установка, первая программа</li>
+                    <li>Переменные и типы данных (int, float, str, bool)</li>
+                    <li>Операторы (+, -, *, /, %, **)</li>
+                    <li>Условия (if, elif, else)</li>
+                    <li>Циклы (for, while, break, continue)</li>
+                    <li>Ввод/вывод (input, print)</li>
+                </ul>
+                <strong>Практика для кибербеза:</strong>
+                <ul>
+                    <li>Калькулятор в терминале</li>
+                    <li>Мини-игра "Угадай число"</li>
+                    <li>Простой генератор паролей</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="phase" data-phase="python-2">
+            <div class="phase-header">
+                <input type="checkbox" class="phase-checkbox" onchange="togglePhase(this)">
+                <div class="phase-title">Этап 2 — Работа с данными</div>
+            </div>
+            <div class="phase-content">
+                <p class="timeline">⏱️ 1-2 недели</p>
+                <strong>Темы:</strong>
+                <ul>
+                    <li>Списки (list) и операции с ними</li>
+                    <li>Кортежи (tuple) и неизменяемость</li>
+                    <li>Множества (set)</li>
+                    <li>Словари (dict) — ключ/значение</li>
+                    <li>Строки: методы, f-строки</li>
+                    <li>Простые функции (def)</li>
+                </ul>
+                <strong>Практика:</strong>
+                <ul>
+                    <li>Счётчик частоты слов</li>
+                    <li>Телефонная книга</li>
+                    <li>Генератор wordlist</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="phase" data-phase="python-3">
+            <div class="phase-header">
+                <input type="checkbox" class="phase-checkbox" onchange="togglePhase(this)">
+                <div class="phase-title">Этап 3 — Функции, модули, обработка ошибок ⭐ ТЕКУЩИЙ</div>
+            </div>
+            <div class="phase-content">
+                <p class="timeline">⏱️ 1-2 недели</p>
+                <strong>Темы:</strong>
+                <ul>
+                    <li>Функции с параметрами и return</li>
+                    <li>Локальные и глобальные переменные (global, nonlocal)</li>
+                    <li>Импорт модулей (import, from...import, as)</li>
+                    <li>Стандартные модули: os, sys, random, math, datetime</li>
+                    <li>Создание своих модулей</li>
+                    <li>try/except/finally</li>
+                    <li>Работа с файлами (open, read, write, with)</li>
+                </ul>
+                <strong>Практика:</strong>
+                <ul>
+                    <li>Модуль для шифрования Цезаря</li>
+                    <li>Парсер лог-файлов</li>
+                    <li>Проверка силы паролей</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="phase" data-phase="python-4">
+            <div class="phase-header">
+                <input type="checkbox" class="phase-checkbox" onchange="togglePhase(this)">
+                <div class="phase-title">Этап 4 — ООП (Объектно-ориентированное программирование)</div>
+            </div>
+            <div class="phase-content">
+                <p class="timeline">⏱️ 2-3 недели</p>
+                <strong>Темы:</strong>
+                <ul>
+                    <li>Классы и объекты (class, __init__)</li>
+                    <li>Атрибуты и методы</li>
+                    <li>Наследование, полиморфизм</li>
+                    <li>Инкапсуляция</li>
+                    <li>Магические методы (__str__, __repr__, __len__)</li>
+                </ul>
+                <strong>Практика:</strong>
+                <ul>
+                    <li>Система логирования</li>
+                    <li>Модель эксплоита (payload, target)</li>
+                    <li>Классы для сетевых пакетов</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="phase" data-phase="python-5">
+            <div class="phase-header">
+                <input type="checkbox" class="phase-checkbox" onchange="togglePhase(this)">
+                <div class="phase-title">Этап 5 — Работа с файлами, JSON, API</div>
+            </div>
+            <div class="phase-content">
+                <p class="timeline">⏱️ 1-2 недели</p>
+                <strong>Темы:</strong>
+                <ul>
+                    <li>CSV и JSON парсинг</li>
+                    <li>Библиотека requests (HTTP запросы)</li>
+                    <li>Работа с API</li>
+                    <li>Web scraping (BeautifulSoup)</li>
+                    <li>Регулярные выражения (re)</li>
+                </ul>
+                <strong>Практика:</strong>
+                <ul>
+                    <li>Сбор информации о доменах (OSINT)</li>
+                    <li>Парсер уязвимостей с Exploit-DB</li>
+                    <li>Проверка утечек паролей через API</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="phase" data-phase="python-6">
+            <div class="phase-header">
+                <input type="checkbox" class="phase-checkbox" onchange="togglePhase(this)">
+                <div class="phase-title">Этап 6 — Кибербезопасность на Python 🔥</div>
+            </div>
+            <div class="phase-content">
+                <p class="timeline">⏱️ 3-4 недели</p>
+                <strong>Темы:</strong>
+                <ul>
+                    <li><strong>Криптография:</strong> hashlib, cryptography</li>
+                    <li><strong>Сети:</strong> socket, scapy</li>
+                    <li><strong>Инструменты:</strong> subprocess</li>
+                    <li><strong>Многопоточность:</strong> threading, asyncio</li>
+                </ul>
+                <strong>Проекты:</strong>
+                <ul>
+                    <li>Сканер портов</li>
+                    <li>Сниффер пакетов</li>
+                    <li>Брутфорсер SSH/FTP</li>
+                    <li>Анализатор WiFi-трафика</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="phase" data-phase="python-7">
+            <div class="phase-header">
+                <input type="checkbox" class="phase-checkbox" onchange="togglePhase(this)">
+                <div class="phase-title">Этап 7 — ML и анализ данных (опционально)</div>
+            </div>
+            <div class="phase-content">
+                <p class="timeline">⏱️ 3-4 недели</p>
+                <strong>Темы:</strong>
+                <ul>
+                    <li>numpy, pandas, matplotlib</li>
+                    <li>Анализ данных</li>
+                    <li>Основы машинного обучения</li>
+                    <li>scikit-learn</li>
+                </ul>
+                <strong>Применение в кибербезе:</strong>
+                <ul>
+                    <li>Анализ логов с ML</li>
+                    <li>Детекция аномалий</li>
+                    <li>Классификация малвари</li>
+                </ul>
+            </div>
+        </div>
+
+        <h2>⚙️ БЛОК 2: Язык C для реверса и эксплуатации</h2>
+
+        <div class="important">
+            <strong>❗ Почему C критичен:</strong> Большинство малвари, эксплойтов, системных утилит написаны на C. Без понимания C невозможно читать дизассемблированный код и понимать уязвимости на низком уровне.
+        </div>
+
+        <div class="phase" data-phase="c-1">
+            <div class="phase-header">
+                <input type="checkbox" class="phase-checkbox" onchange="togglePhase(this)">
+                <div class="phase-title">Этап 1 — Основы C</div>
+            </div>
+            <div class="phase-content">
+                <p class="timeline">⏱️ 2-3 недели</p>
+                <strong>Темы:</strong>
+                <ul>
+                    <li>Синтаксис, типы данных</li>
+                    <li>Указатели (pointer) — САМОЕ ВАЖНОЕ!</li>
+                    <li>Массивы и строки</li>
+                    <li>Функции</li>
+                    <li>Структуры (struct)</li>
+                    <li>Препроцессор</li>
+                </ul>
+                <strong>Практика:</strong>
+                <ul>
+                    <li>strlen, strcpy вручную</li>
+                    <li>XOR шифрование</li>
+                    <li>Парсер командной строки</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="phase" data-phase="c-2">
+            <div class="phase-header">
+                <input type="checkbox" class="phase-checkbox" onchange="togglePhase(this)">
+                <div class="phase-title">Этап 2 — Управление памятью</div>
+            </div>
+            <div class="phase-content">
+                <p class="timeline">⏱️ 2-3 недели</p>
+                <strong>Темы:</strong>
+                <ul>
+                    <li>Stack vs Heap</li>
+                    <li>malloc, calloc, free</li>
+                    <li>Утечки памяти</li>
+                    <li>Указатели на указатели</li>
+                    <li>Valgrind</li>
+                </ul>
+                <strong>Практика:</strong>
+                <ul>
+                    <li>Linked list</li>
+                    <li>Аллокатор памяти</li>
+                    <li>Программа с уязвимостью</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="phase" data-phase="c-3">
+            <div class="phase-header">
+                <input type="checkbox" class="phase-checkbox" onchange="togglePhase(this)">
+                <div class="phase-title">Этап 3 — Системное программирование</div>
+            </div>
+            <div class="phase-content">
+                <p class="timeline">⏱️ 2-3 недели</p>
+                <strong>Темы:</strong>
+                <ul>
+                    <li>System calls</li>
+                    <li>Работа с файлами</li>
+                    <li>Процессы (fork, exec)</li>
+                    <li>Сигналы</li>
+                    <li>Сокеты TCP/UDP</li>
+                    <li>pthread</li>
+                </ul>
+                <strong>Практика:</strong>
+                <ul>
+                    <li>TCP сервер/клиент</li>
+                    <li>Мини-shell</li>
+                    <li>Монитор процессов</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="phase" data-phase="c-4">
+            <div class="phase-header">
+                <input type="checkbox" class="phase-checkbox" onchange="togglePhase(this)">
+                <div class="phase-title">Этап 4 — Уязвимости и эксплуатация 🔥</div>
+            </div>
+            <div class="phase-content">
+                <p class="timeline">⏱️ 3-4 недели</p>
+                <strong>Темы:</strong>
+                <ul>
+                    <li><strong>Buffer Overflow</strong></li>
+                    <li>Stack layout, return address</li>
+                    <li>Shellcode</li>
+                    <li>ASLR, DEP/NX, Canaries</li>
+                    <li>Format string bugs</li>
+                    <li>Heap overflow</li>
+                </ul>
+                <strong>Практика:</strong>
+                <ul>
+                    <li>Exploit.education задачи</li>
+                    <li>Написание shellcode</li>
+                    <li>Обход защит</li>
+                </ul>
+            </div>
+        </div>
+
+        <h2>🔍 БЛОК 3: Реверс-инжиниринг</h2>
+
+        <div class="phase" data-phase="reverse-1">
+            <div class="phase-header">
+                <input type="checkbox" class="phase-checkbox" onchange="togglePhase(this)">
+                <div class="phase-title">Основы реверс-инжиниринга</div>
+            </div>
+            <div class="phase-content">
+                <p class="timeline">⏱️ 3-4 недели</p>
+                <strong>Изучить:</strong>
+                <ul>
+                    <li>Ассемблер x86/x64 и ARM</li>
+                    <li>Форматы PE, ELF</li>
+                    <li>Calling conventions</li>
+                    <li>Паттерны компиляторов</li>
+                    <li>Ghidra, IDA, x64dbg</li>
+                </ul>
+                <strong>Практика:</strong>
+                <ul>
+                    <li>crackmes.one (simple)</li>
+                    <li>Реверс программ</li>
+                    <li>Патчинг бинарников</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="phase" data-phase="reverse-2">
+            <div class="phase-header">
+                <input type="checkbox" class="phase-checkbox" onchange="togglePhase(this)">
+                <div class="phase-title">Продвинутый реверс</div>
+            </div>
+            <div class="phase-content">
+                <p class="timeline">⏱️ 2-3 недели</p>
+                <strong>Темы:</strong>
+                <ul>
+                    <li>Anti-debugging</li>
+                    <li>Anti-VM</li>
+                    <li>Обфускация</li>
+                    <li>Packing/unpacking</li>
+                </ul>
+                <strong>Практика:</strong>
+                <ul>
+                    <li>CTF реверс</li>
+                    <li>Packed малварь</li>
+                </ul>
+            </div>
+        </div>
+
+        <h2>🌐 БЛОК 4: Кибербезопасность (широкий профиль)</h2>
+
+        <div class="phase" data-phase="web-sec">
+            <div class="phase-header">
+                <input type="checkbox" class="phase-checkbox" onchange="togglePhase(this)">
+                <div class="phase-title">4.1 Веб-безопасность</div>
+            </div>
+            <div class="phase-content">
+                <p class="timeline">⏱️ 3-4 недели</p>
+                <strong>OWASP Top 10:</strong>
+                <ul>
+                    <li>SQL Injection</li>
+                    <li>XSS, CSRF, SSRF</li>
+                    <li>Auth bypass</li>
+                    <li>LFI/RFI</li>
+                </ul>
+                <strong>Практика:</strong>
+                <ul>
+                    <li>PortSwigger Academy</li>
+                    <li>DVWA</li>
+                    <li>HackTheBox Web</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="phase" data-phase="net-sec">
+            <div class="phase-header">
+                <input type="checkbox" class="phase-checkbox" onchange="togglePhase(this)">
+                <div class="phase-title">4.2 Сетевая безопасность и пентестинг</div>
+            </div>
+            <div class="phase-content">
+                <p class="timeline">⏱️ 3-4 недели</p>
+                <strong>Темы:</strong>
+                <ul>
+                    <li>OSINT, сканирование</li>
+                    <li>Эксплуатация сервисов</li>
+                    <li>Privilege Escalation</li>
+                    <li>Active Directory</li>
+                </ul>
+                <strong>Практика:</strong>
+                <ul>
+                    <li>HackTheBox machines</li>
+                    <li>TryHackMe paths</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="phase" data-phase="malware">
+            <div class="phase-header">
+                <input type="checkbox" class="phase-checkbox" onchange="togglePhase(this)">
+                <div class="phase-title">4.3 Малварь-анализ</div>
+            </div>
+            <div class="phase-content">
+                <p class="timeline">⏱️ 2-3 недели</p>
+                <strong>Типы анализа:</strong>
+                <ul>
+                    <li>Static analysis</li>
+                    <li>Dynamic analysis</li>
+                    <li>Behavioral analysis</li>
+                    <li>Network analysis</li>
+                </ul>
+                <strong>Практика:</strong>
+                <ul>
+                    <li>Any.Run, Cuckoo</li>
+                    <li>malware-traffic-analysis.net</li>
+                </ul>
+            </div>
+        </div>
+
+        <h2>📱 БЛОК 5: Android-безопасность</h2>
+
+        <div class="phase" data-phase="android-1">
+            <div class="phase-header">
+                <input type="checkbox" class="phase-checkbox" onchange="togglePhase(this)">
+                <div class="phase-title">Основы Android безопасности</div>
+            </div>
+            <div class="phase-content">
+                <p class="timeline">⏱️ 3-4 недели</p>
+                <strong>Темы:</strong>
+                <ul>
+                    <li>Архитектура Android</li>
+                    <li>APK структура</li>
+                    <li>DEX/Smali</li>
+                    <li>Permissions</li>
+                    <li>apktool, jadx, Frida</li>
+                </ul>
+                <strong>Практика:</strong>
+                <ul>
+                    <li>Реверс APK</li>
+                    <li>Root detection bypass</li>
+                    <li>SSL pinning bypass</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="phase" data-phase="android-2">
+            <div class="phase-header">
+                <input type="checkbox" class="phase-checkbox" onchange="togglePhase(this)">
+                <div class="phase-title">Прошивки и системный уровень</div>
+            </div>
+            <div class="phase-content">
+                <p class="timeline">⏱️ 2-3 недели</p>
+                <strong>Темы:</strong>
+                <ul>
+                    <li>boot.img, system.img</li>
+                    <li><strong>Magisk</strong> — systemless root</li>
+                    <li><strong>KernelSU</strong></li>
+                    <li>Создание модулей</li>
+                    <li>SELinux</li>
+                </ul>
+                <strong>Ресурсы:</strong>
+                <ul>
+                    <li>XDA Developers</li>
+                    <li>Magisk docs</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="phase" data-phase="android-3">
+            <div class="phase-header">
+                <input type="checkbox" class="phase-checkbox" onchange="togglePhase(this)">
+                <div class="phase-title">Native libraries и ARM</div>
+            </div>
+            <div class="phase-content">
+                <p class="timeline">⏱️ 2-3 недели</p>
+                <strong>Темы:</strong>
+                <ul>
+                    <li>ARM ассемблер</li>
+                    <li>JNI</li>
+                    <li>SO библиотеки</li>
+                    <li>Hooking native функций</li>
+                </ul>
+                <strong>Практика:</strong>
+                <ul>
+                    <li>Реверс игр</li>
+                    <li>Патчинг SO</li>
+                </ul>
+            </div>
+        </div>
+
+        <h2>📚 Литература для досуга</h2>
+
+        <div class="book">
+            <h3>🔥 Must-Read книги</h3>
+            
+            <h4>Для начинающих:</h4>
+            <ul>
+                <li><strong>"Hacking: The Art of Exploitation"</strong> — идеальное введение</li>
+                <li><strong>"Ghost in the Wires"</strong> — Кевин Митник</li>
+                <li><strong>"Метод взлома"</strong> — социальная инженерия</li>
+            </ul>
+
+            <h4>Реверс и малварь:</h4>
+            <ul>
+                <li><strong>"Practical Malware Analysis"</strong></li>
+                <li><strong>"Practical Reverse Engineering"</strong></li>
+                <li><strong>"Practical Binary Analysis"</strong></li>
+            </ul>
+
+            <h4>Истории и культура:</h4>
+            <ul>
+                <li><strong>"Countdown to Zero Day"</strong> — Stuxnet</li>
+                <li><strong>"The Cuckoo's Egg"</strong> — классика</li>
+                <li><strong>"Sandworm"</strong> — кибервойны</li>
+                <li><strong>"Cult of the Dead Cow"</strong></li>
+            </ul>
+
+            <h4>Android:</h4>
+            <ul>
+                <li><strong>"Android Hacker's Handbook"</strong></li>
+                <li><strong>"Android Security Internals"</strong></li>
+            </ul>
+        </div>
+
+        <h2>🏆 Платформы для практики</h2>
+
+        <div class="resource-section">
+            <h3>Постоянная практика:</h3>
+            <ul>
+                <li><strong>HackTheBox</strong> — реалистичные машины</li>
+                <li><strong>TryHackMe</strong> — с обучением</li>
+                <li><strong>pwnable.kr</strong> — binary exploitation</li>
+                <li><strong>crackmes.one</strong> — реверс</li>
+                <li><strong>PortSwigger Academy</strong> — веб-безопасность</li>
+                <li><strong>CTFtime.org</strong> — соревнования</li>
+            </ul>
+        </div>
+
+        <h2>🎯 Сертификации</h2>
+
+        <div class="phase" data-phase="cert-basic">
+            <div class="phase-header">
+                <input type="checkbox" class="phase-checkbox" onchange="togglePhase(this)">
+                <div class="phase-title">Начальный уровень</div>
+            </div>
+            <div class="phase-content">
+                <ul>
+                    <li>CompTIA Security+</li>
+                    <li>CEH (Certified Ethical Hacker)</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="phase" data-phase="cert-mid">
+            <div class="phase-header">
+                <input type="checkbox" class="phase-checkbox" onchange="togglePhase(this)">
+                <div class="phase-title">Средний уровень</div>
+            </div>
+            <div class="phase-content">
+                <ul>
+                    <li><strong>OSCP</strong> — золотой стандарт</li>
+                    <li>eJPT / eCPPT</li>
+                    <li>GPEN</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="phase" data-phase="cert-adv">
+            <div class="phase-header">
+                <input type="checkbox" class="phase-checkbox" onchange="togglePhase(this)">
+                <div class="phase-title">Продвинутый уровень</div>
+            </div>
+            <div class="phase-content">
+                <ul>
+                    <li>OSEP — эксплуатация</li>
+                    <li>OSED — разработка эксплойтов</li>
+                    <li>OSWE — веб-эксплуатация</li>
+                    <li>OSCE³ — экспертный</li>
+                </ul>
+            </div>
+        </div>
+
+        <h2>💡 Важные советы</h2>
+
+        <div class="important">
+            <h3>Золотые правила:</h3>
+            <ul>
+                <li><strong>Практика > Теория:</strong> 30% читай, 70% делай</li>
+                <li><strong>Документируй:</strong> Веди записи</li>
+                <li><strong>Участвуй в CTF:</strong> Читай write-ups</li>
+                <li><strong>Легальность:</strong> НИКОГДА не взламывай без разрешения</li>
+                <li><strong>Сообщество:</strong> Discord, форумы</li>
+                <li><strong>Учи английский:</strong> 90% материалов</li>
+            </ul>
+        </div>
+
+        <h2>🚀 Первые шаги</h2>
+
+        <div class="tip">
+            <h3>Сделай прямо сейчас:</h3>
+            <ol>
+                <li>✅ Закончи Python Этап 3</li>
+                <li>✅ Зарегистрируйся на TryHackMe</li>
+                <li>✅ Поставь Kali Linux в VirtualBox</li>
+                <li>✅ Начни читать "Hacking: The Art of Exploitation"</li>
+                <li>✅ Установи GCC и скомпилируй Hello World</li>
+                <li>✅ Присоединись к Discord HackTheBox</li>
+                <li>✅ Реши 1-2 задачи на crackmes.one</li>
+            </ol>
+        </div>
+
+        <hr style="margin: 40px 0; border: none; border-top: 2px solid #ecf0f1;">
+
+        <div style="text-align: center; color: #7f8c8d; padding: 20px;">
+            <p style="font-size: 1.2em; margin-bottom: 10px;"><strong>🎯 Помни:</strong> Путь в кибербезопасность — это марафон, а не спринт.</p>
+            <p>Главное — <strong>постоянство и практика</strong>. Удачи в обучении! 🚀</p>
+            <p style="margin-top: 20px; font-size: 0.9em; color: #95a5a6;">
+                💾 Прогресс сохраняется автоматически в браузере
+            </p>
+        </div>
+    </div>
+
+    <script>
+        // Загрузка прогресса при старте
+        window.addEventListener('DOMContentLoaded', function() {
+            loadProgress();
+            updateStats();
+        });
+
+        // Переключение этапа
+        function togglePhase(checkbox) {
+            const phase = checkbox.closest('.phase');
+            const phaseId = phase.getAttribute('data-phase');
+            
+            if (checkbox.checked) {
+                phase.classList.add('completed');
+                savePhaseState(phaseId, true);
+            } else {
+                phase.classList.remove('completed');
+                savePhaseState(phaseId, false);
+            }
+            
+            updateStats();
+        }
+
+        // Сохранение состояния этапа
+        function savePhaseState(phaseId, completed) {
+            const progress = getProgress();
+            progress[phaseId] = completed;
+            localStorage.setItem('cybersec_progress', JSON.stringify(progress));
+        }
+
+        // Получение прогресса
+        function getProgress() {
+            const saved = localStorage.getItem('cybersec_progress');
+            return saved ? JSON.parse(saved) : {};
+        }
+
+        // Загрузка прогресса
+        function loadProgress() {
+            const progress = getProgress();
+            const phases = document.querySelectorAll('.phase');
+            
+            phases.forEach(phase => {
+                const phaseId = phase.getAttribute('data-phase');
+                const checkbox = phase.querySelector('.phase-checkbox');
+                
+                if (progress[phaseId]) {
+                    checkbox.checked = true;
+                    phase.classList.add('completed');
+                }
+            });
+        }
+
+        // Обновление статистики
+        function updateStats() {
+            const allPhases = document.querySelectorAll('.phase');
+            const completedPhases = document.querySelectorAll('.phase.completed');
+            
+            const total = allPhases.length;
+            const completed = completedPhases.length;
+            const percent = total > 0 ? Math.round((completed / total) * 100) : 0;
+            
+            document.getElementById('totalCount').textContent = total;
+            document.getElementById('completedCount').textContent = completed;
+            document.getElementById('progressPercent').textContent = percent + '%';
+            
+            const progressBar = document.getElementById('progressBar');
+            progressBar.style.width = percent + '%';
+            progressBar.textContent = percent + '%';
+        }
+
+        // Сброс прогресса
+        function resetProgress() {
+            if (confirm('Вы уверены? Весь прогресс будет удалён.')) {
+                localStorage.removeItem('cybersec_progress');
+                
+                const phases = document.querySelectorAll('.phase');
+                phases.forEach(phase => {
+                    phase.classList.remove('completed');
+                    const checkbox = phase.querySelector('.phase-checkbox');
+                    checkbox.checked = false;
+                });
+                
+                updateStats();
+                alert('Прогресс сброшен!');
+            }
+        }
+    </script>
+</body>
+</html>
